@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puzzle Hub - Coleção de Jogos de Lógica</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Cabeçalho e Navegação entre Jogos -->
+    <header class="hub-header">
+      <div class="brand">
+        <span class="brand-icon">🧠</span>
+        <div>
+          <h1>Puzzle Hub</h1>
+          <p class="brand-sub">Desafios de Lógica & Raciocínio</p>
+        </div>
+      </div>
+
+      <nav class="game-tabs" id="game-tabs">
+        <button class="tab-btn active" data-game="sudoku">🔢 Sudoku</button>
+        <button class="tab-btn" data-game="memory">🃏 Memória</button>
+        <button class="tab-btn" data-game="minesweeper">💣 Campo Minado</button>
+        <button class="tab-btn" data-game="game2048">🟨 2048</button>
+        <button class="tab-btn" data-game="lightsout">💡 Luzes Apagadas</button>
+      </nav>
+    </header>
+
+    <!-- Barra de Controles e Estatísticas do Jogo Atual -->
+    <section class="toolbar">
+      <div class="toolbar-left">
+        <div class="control-box" id="difficulty-box">
+          <label for="difficulty-select">Dificuldade:</label>
+          <select id="difficulty-select">
+            <option value="easy">Fácil</option>
+            <option value="medium" selected>Médio</option>
+            <option value="hard">Difícil</option>
+          </select>
+        </div>
+        <button id="btn-restart" class="btn btn-primary">🔄 Novo Jogo</button>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill">
+          <span class="stat-label" id="stat1-label">Tempo</span>
+          <span class="stat-value" id="stat1-value">00:00</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label" id="stat2-label">Erros</span>
+          <span class="stat-value" id="stat2-value">0/3</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label" id="stat3-label">Recorde</span>
+          <span class="stat-value" id="stat3-value">--</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Área Principal do Jogo -->
+    <main class="stage-container">
+      <!-- 1. SUDOKU -->
+      <div id="view-sudoku" class="game-view active">
+        <div class="sudoku-layout">
+          <div id="sudoku-board" class="sudoku-board"></div>
+          <div class="sudoku-controls">
+            <div class="sudoku-actions">
+              <button id="sudoku-notes-btn" class="btn btn-secondary">✏️ Notas: OFF</button>
+              <button id="sudoku-erase-btn" class="btn btn-secondary">⌫ Apagar</button>
+              <button id="sudoku-hint-btn" class="btn btn-secondary">💡 Dica</button>
+            </div>
+            <div class="numpad" id="sudoku-numpad">
+              <button class="num-btn" data-num="1">1</button>
+              <button class="num-btn" data-num="2">2</button>
+              <button class="num-btn" data-num="3">3</button>
+              <button class="num-btn" data-num="4">4</button>
+              <button class="num-btn" data-num="5">5</button>
+              <button class="num-btn" data-num="6">6</button>
+              <button class="num-btn" data-num="7">7</button>
+              <button class="num-btn" data-num="8">8</button>
+              <button class="num-btn" data-num="9">9</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MEMÓRIA -->
+      <div id="view-memory" class="game-view">
+        <div id="memory-board" class="memory-board"></div>
+      </div>
+
+      <!-- 3. CAMPO MINADO -->
+      <div id="view-minesweeper" class="game-view">
+        <div class="ms-mobile-bar">
+          <button id="ms-flag-mode" class="btn btn-secondary">🚩 Modo Bandeira: OFF</button>
+          <span class="hint-text">Clique direito (ou toque longo) marca bandeira</span>
+        </div>
+        <div class="ms-scroll-wrapper">
+          <div id="minesweeper-board" class="minesweeper-board"></div>
+        </div>
+      </div>
+
+      <!-- 4. 2048 -->
+      <div id="view-game2048" class="game-view">
+        <p class="hint-text">Use as setas do teclado ou deslize o dedo no tabuleiro</p>
+        <div id="board-2048" class="board-2048"></div>
+      </div>
+
+      <!-- 5. LUZES APAGADAS -->
+      <div id="view-lightsout" class="game-view">
+        <p class="hint-text">Apague todas as luzes! Clicar em um quadrado alterna ele e seus vizinhos.</p>
+        <div id="lightsout-board" class="lightsout-board"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de Vitória / Fim de Jogo -->
+  <div id="result-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-emoji" id="modal-emoji">🏆</div>
+      <h2 id="modal-title">Parabéns!</h2>
+      <p id="modal-desc">Você concluiu o desafio.</p>
+      <button id="modal-next-btn" class="btn btn-primary">Jogar Novamente</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
